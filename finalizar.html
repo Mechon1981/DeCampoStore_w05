@@ -1,0 +1,190 @@
+<!-- **************************************************************************
+
+  Web Carolina v05
+  Diseñador: Cristian Romero
+  Fecha: 09/12/2026
+  Archivo: finalizar.html
+
+*************************************************************************** -->
+
+<!DOCTYPE html>
+<html lang="es">
+
+<!-- ==========================================================================
+============================= ENCABEZADO DE PAGINA ============================
+=========================================================================== -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="SHORTCUT ICON" href="icono01.ico">
+  <link rel="ICON" type="IMAGE/GIF" href="imagenes/icono/icono01.ico">
+  <title>De Campo Store</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!-- ==========================================================================
+============================== CUERPO DE PAGINA ===============================
+=========================================================================== -->
+
+<body>
+
+  <!-------------------------------------------------------------------------
+  ---------------------- SECTOR DE LOGO, TITULO Y MENU ----------------------
+  -------------------------------------------------------------------------->
+
+  <header>
+    <div class="barra-nav">
+
+      <!------------------------>
+      <!-- 1. Izquierda: Logo -->
+      <!------------------------>
+
+      <div class="logo-izquierda">
+        <a href="index.html">
+          <img src="imagenes/logo/logo02.png" alt="Logo" class="logo-img">
+        </a>
+      </div>
+
+      <!------------------------------------>
+      <!-- 2. Centro: Nombre de la tienda -->
+      <!------------------------------------>
+
+      <div class="titulo-centro">
+        <span>De Campo Store</span>
+      </div>
+
+      <!---------------------->
+      <!-- 3. Derecha: Menú -->
+      <!---------------------->
+
+      <nav class="menu-derecha">
+        <ul class="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#productos">Productos</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+          <li>
+            <a href="finalizar.html" class="icono-carrito">
+              <i class="fa-solid fa-cart-shopping"></i> Carrito
+              <span id="contador-carrito" class="contador">0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+<!-- ==========================================================================
+==================================== MAIN =====================================
+=========================================================================== -->
+
+<main>
+  <section class="contenedor">
+    <h2 class="titulo-seccion">Finalizar compra</h2>
+
+    <div class="bloque-checkout">
+
+      <!-- - Columna 1: lo que hay en el carrito (lo llena js/finalizar.js) - -->
+
+      <section class="resumen-carrito">
+        <h3>Tu carrito</h3>
+        <div id="lista-carrito"></div>
+
+        <p class="total">Total: <span id="total-carrito">$0</span></p>
+        <button class="boton-secundario" onclick="vaciarCarrito(); mostrarCarrito();">
+          <i class="fa-solid fa-trash"></i> Vaciar carrito
+        </button>
+      </section>
+
+      <!-- ----------------- Columna 2: datos del comprador ----------------- -->
+
+      <section class="formulario-compra">
+        <h3>Tus datos</h3>
+
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" placeholder="Ej: Ana Pérez">
+
+        <label for="telefono">Telefono</label>
+        <input type="telefono" id="telefono" placeholder="Cod area + Num">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="ana@mail.com">
+
+        <button class="boton" onclick="finalizarCompra()">
+          <i class="fa-solid fa-check"></i> Confirmar compra
+        </button>
+      </section>
+
+    </div>
+  </section>  
+</main>
+
+<!-- ==========================================================================
+==================================== FOOTER ===================================
+=========================================================================== -->
+
+<footer>
+  <div class="footer-columnas">
+
+    <!-- ----------------- Columna 1: sobre la tienda --------------------- -->
+
+    <div class="columna">
+      <h4>De Campo Store</h4>
+      <p>Indumentaria y accesorios con un aire de campo.</p>
+      <p>Estilo y calidad.</p>         
+    </div>
+
+    <!-- ---------------------- Columna 2: contacto ----------------------- -->
+
+    <div class="columna">
+        <h4>Contacto</h4>
+        <ul>
+          <li><i class="fa-solid fa-envelope"></i> decampo@gmail.com</li>
+          <li><i class="fa-brands fa-whatsapp"></i> +54 9 11 7847-2030</li>
+          <li><i class="fa-solid fa-location-dot"></i> Junin 367, CABA - Argentina</li>
+        </ul>
+      </div>
+
+    <!-- ------ Columna 3: redes sociales con iconos de Font Awesome ------ -->
+
+    <div class="columna">
+        <h4>Seguinos</h4>
+        <p>@decampoar</p>
+        <div class="redes">
+          <!-- Facebook -->
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" title="Facebook" class="facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram" class="instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+
+          <!-- WhatsApp -->
+          <a href="https://wa.me" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="whatsapp">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+
+  </div>
+
+  <p class="copyright">&copy; 2026 Catálogo Online - by Carolina S.</p>
+</footer>
+
+<!-- --------- SweetAlert2: libreria para mostrar alertas lindas ---------- -->
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.all.min.js"></script>
+
+<!-- ---- El orden importa: primero los datos, despues las funciones ------ -->
+
+<script src="js/productos.js"></script>
+<script src="js/carrito.js"></script>
+<script src="js/finalizar.js"></script>
+
+</body>
+</html>
